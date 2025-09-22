@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengundi Tempat Duduk Kelas (8 Siswa)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes shuffle { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+    .shuffling{ animation: shuffle 0.3s ease-in-out; }
+    @keyframes slideIn { from { opacity:0; transform: translateY(-10px); } to { opacity:1; transform: translateY(0); } }
+    .slide-in{ animation: slideIn 0.5s ease-out; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-sky-100 min-h-screen p-6">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="text-4xl font-extrabold text-indigo-800 tracking-tight">🎲 Pengundi Tempat Duduk</h1>
+      <p class="text-indigo-700/80 mt-2">Acakkan 8 siswa ke kursi dengan cepat dan rapi</p>
+    </header>
+
+    <!-- Panel Input -->
+    <section class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <h2 class="text-xl font-semibold text-gray-800">📝 Daftar Nama Siswa</h2>
+        <span class="text-sm text-gray-500">Nama disimpan otomatis di perangkat ini</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <input id="student1" type="text" placeholder="Nama Siswa 1" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student2" type="text" placeholder="Nama Siswa 2" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student3" type="text" placeholder="Nama Siswa 3" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student4" type="text" placeholder="Nama Siswa 4" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student5" type="text" placeholder="Nama Siswa 5" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student6" type="text" placeholder="Nama Siswa 6" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student7" type="text" placeholder="Nama Siswa 7" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+        <input id="student8" type="text" placeholder="Nama Siswa 8" class="px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"/>
+      </div>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button id="btnSample" class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2.5 rounded-lg transition-colors">
+          📋 Isi Contoh Nama
+        </button>
+        <button id="btnClear" class="bg-rose-500 hover:bg-rose-600 text-white px-5 py-2.5 rounded-lg transition-colors">
+          🗑️ Hapus Semua
+        </button>
+        <button id="btnShuffle" class="bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-2.5 rounded-lg font-semibold transition-colors">
+          🎲 Acak Tempat Duduk!
+        </button>
+      </div>
+    </section>
+
+    <!-- Denah Kelas -->
+    <section class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-6 text-center">🏫 Denah Tempat Duduk Kelas</h2>
+
+      <!-- Papan Tulis -->
+      <div class="bg-emerald-700 text-white text-center py-3 rounded-lg mb-6 font-semibold tracking-wide">
+        📚 PAPAN TULIS
+      </div>
+
+      <!-- Kursi 2 baris x 4 kolom -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div id="seat1" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 1</div>
+        <div id="seat2" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 2</div>
+        <div id="seat3" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 3</div>
+        <div id="seat4" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 4</div>
+        <div id="seat5" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 5</div>
+        <div id="seat6" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 6</div>
+        <div id="seat7" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 7</div>
+        <div id="seat8" class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md">Kursi 8</div>
+      </div>
+
+      <!-- Hasil -->
+      <div id="result" class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg hidden">
+        <h3 class="text-lg font-semibold text-green-800 mb-2">✅ Hasil Pengundian</h3>
+        <div id="resultList" class="text-green-700"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL = 8;
+    const STORAGE_KEY = 'studentNames';
+
+    // Ambil array nama dari input
+    function getNames() {
+      const arr = [];
+      for (let i = 1; i <= TOTAL; i++) {
+        arr.push(document.getElementById(`student${i}`).value || '');
+      }
+      return arr;
+    }
+
+    // Set nilai input berdasarkan array
+    function setNames(names) {
+      for (let i = 1; i <= TOTAL; i++) {
+        document.getElementById(`student${i}`).value = names[i - 1] || '';
+      }
+    }
+
+    // Simpan ke penyimpanan perangkat
+    function saveNames() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getNames()));
+      } catch (_) {
+        // Jika penyimpanan diblokir (mode privat), abaikan saja
+      }
+    }
+
+    // Muat dari penyimpanan perangkat
+    function loadNames() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const names = JSON.parse(raw);
+        if (Array.isArray(names)) setNames(names);
+      } catch (_) {
+        // Abaikan error parse
+      }
+    }
+
+    // Pasang autosave untuk tiap input
+    function attachAutoSave() {
+      for (let i = 1; i <= TOTAL; i++) {
+        document.getElementById(`student${i}`).addEventListener('input', saveNames);
+      }
+    }
+
+    // Tombol: contoh nama
+    function fillSampleNames() {
+      const sample = ['Ahmad', 'Siti', 'Budi', 'Rina', 'Doni', 'Maya', 'Andi', 'Lina'];
+      for (let i = 1; i <= TOTAL; i++) {
+        document.getElementById(`student${i}`).value = sample[i - 1] || '';
+      }
+      saveNames();
+    }
+
+    // Tombol: hapus semua
+    function clearAllNames() {
+      for (let i = 1; i <= TOTAL; i++) {
+        document.getElementById(`student${i}`).value = '';
+      }
+      try { localStorage.removeItem(STORAGE_KEY); } catch(_) {}
+      // Reset kursi
+      for (let i = 1; i <= TOTAL; i++) {
+        const seat = document.getElementById(`seat${i}`);
+        seat.textContent = `Kursi ${i}`;
+        seat.className = 'bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md';
+      }
+      document.getElementById('result').classList.add('hidden');
+    }
+
+    // Acak dan tempatkan ke kursi
+    function shuffleSeats() {
+      const students = [];
+      for (let i = 1; i <= TOTAL; i++) {
+        const name = document.getElementById(`student${i}`).value.trim();
+        if (name) students.push(name);
+      }
+      if (students.length === 0) {
+        alert('Mohon masukkan minimal satu nama siswa!');
+        return;
+      }
+
+      // Animasi kursi
+      const seats = [];
+      for (let i = 1; i <= TOTAL; i++) seats.push(document.getElementById(`seat${i}`));
+      seats.forEach(seat => seat.classList.add('shuffling'));
+
+      const shuffled = [...students].sort(() => Math.random() - 0.5);
+
+      setTimeout(() => {
+        seats.forEach(seat => seat.classList.remove('shuffling'));
+
+        // Reset kursi
+        for (let i = 1; i <= TOTAL; i++) {
+          const seat = document.getElementById(`seat${i}`);
+          seat.className = 'bg-blue-100 border-2 border-blue-300 rounded-lg p-4 h-24 flex items-center justify-center text-center font-medium text-gray-700 transition-all hover:shadow-md';
+          seat.textContent = `Kursi ${i}`;
+        }
+
+        // Isi kursi sesuai jumlah nama
+        let resultText = '';
+        shuffled.forEach((student, idx) => {
+          const seatNumber = idx + 1;
+          const seat = document.getElementById(`seat${seatNumber}`);
+          seat.innerHTML = `<div class="text-sm text-gray-500">Kursi ${seatNumber}</div><div class="font-bold text-indigo-800">${student}</div>`;
+          seat.className = 'bg-indigo-100 border-2 border-indigo-400 rounded-lg p-4 h-24 flex flex-col items-center justify-center text-center transition-all hover:shadow-md slide-in';
+          resultText += `<div class="mb-1"><strong>${student}</strong> → Kursi ${seatNumber}</div>`;
+        });
+
+        document.getElementById('resultList').innerHTML = resultText;
+        document.getElementById('result').classList.remove('hidden');
+      }, 900);
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadNames();
+      attachAutoSave();
+      document.getElementById('btnSample').addEventListener('click', (e)=>{ e.preventDefault(); fillSampleNames(); });
+      document.getElementById('btnClear').addEventListener('click', (e)=>{ e.preventDefault(); clearAllNames(); });
+      document.getElementById('btnShuffle').addEventListener('click', (e)=>{ e.preventDefault(); shuffleSeats(); });
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'982e2f8764c7408f',t:'MTc1ODUwNjE4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
